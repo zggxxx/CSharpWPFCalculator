@@ -1,0 +1,109 @@
+﻿<Window x:Class="Step3_RebuildCalculator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Step3_RebuildCalculator"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="300" FocusManager.FocusedElement="{Binding ElementName=DisplayText}">
+    <Window.InputBindings>
+        <KeyBinding Key="D0" Command="{Binding KeysInputCommand}" CommandParameter="0"/>
+        <KeyBinding Key="D1" Command="{Binding KeysInputCommand}" CommandParameter="1"/>
+        <KeyBinding Key="D2" Command="{Binding KeysInputCommand}" CommandParameter="2"/>
+        <KeyBinding Key="D3" Command="{Binding KeysInputCommand}" CommandParameter="3"/>
+        <KeyBinding Key="D4" Command="{Binding KeysInputCommand}" CommandParameter="4"/>
+        <KeyBinding Key="D5" Command="{Binding KeysInputCommand}" CommandParameter="5"/>
+        <KeyBinding Key="D6" Command="{Binding KeysInputCommand}" CommandParameter="6"/>
+        <KeyBinding Key="D7" Command="{Binding KeysInputCommand}" CommandParameter="7"/>
+        <KeyBinding Key="D8" Command="{Binding KeysInputCommand}" CommandParameter="8"/>
+        <KeyBinding Key="D9" Command="{Binding KeysInputCommand}" CommandParameter="9"/>
+        <KeyBinding Key="NumPad0" Command="{Binding KeysInputCommand}" CommandParameter="0"/>
+        <KeyBinding Key="NumPad1" Command="{Binding KeysInputCommand}" CommandParameter="1"/>
+        <KeyBinding Key="NumPad2" Command="{Binding KeysInputCommand}" CommandParameter="2"/>
+        <KeyBinding Key="NumPad3" Command="{Binding KeysInputCommand}" CommandParameter="3"/>
+        <KeyBinding Key="NumPad4" Command="{Binding KeysInputCommand}" CommandParameter="4"/>
+        <KeyBinding Key="NumPad5" Command="{Binding KeysInputCommand}" CommandParameter="5"/>
+        <KeyBinding Key="NumPad6" Command="{Binding KeysInputCommand}" CommandParameter="6"/>
+        <KeyBinding Key="NumPad7" Command="{Binding KeysInputCommand}" CommandParameter="7"/>
+        <KeyBinding Key="NumPad8" Command="{Binding KeysInputCommand}" CommandParameter="8"/>
+        <KeyBinding Key="NumPad9" Command="{Binding KeysInputCommand}" CommandParameter="9"/>
+        <KeyBinding Key="Decimal" Command="{Binding KeysInputCommand}" CommandParameter="."/>
+        <KeyBinding Key="OemPeriod" Command="{Binding KeysInputCommand}" CommandParameter="."/>
+        <KeyBinding Key="Multiply" Command="{Binding KeysInputCommand}" CommandParameter="*"/>
+        <KeyBinding Key="D8" Modifiers="Shift" Command="{Binding KeysInputCommand}" CommandParameter="*"/>
+        <KeyBinding Key="Subtract" Command="{Binding KeysInputCommand}" CommandParameter="-"/>
+        <KeyBinding Key="OemMinus" Command="{Binding KeysInputCommand}" CommandParameter="-"/>
+        <KeyBinding Key="Divide" Command="{Binding KeysInputCommand}" CommandParameter="/"/>
+        <KeyBinding Key="OemQuestion" Command="{Binding KeysInputCommand}" CommandParameter="/"/>
+        <KeyBinding Key="Add" Command="{Binding KeysInputCommand}" CommandParameter="+"/>
+        <KeyBinding Key="OemPlus" Modifiers="Shift" Command="{Binding KeysInputCommand}" CommandParameter="+"/>
+        <KeyBinding Key="OemPlus" Command="{Binding KeysEqualCommand}"/>
+        <KeyBinding Key="D9" Modifiers="Shift" Command="{Binding KeysInputCommand}" CommandParameter="("/>
+        <KeyBinding Key="D0" Modifiers="Shift" Command="{Binding KeysInputCommand}" CommandParameter=")"/>
+        <KeyBinding Key="Backspace" Command="{Binding KeysBackCommand}"/>
+    </Window.InputBindings>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="150"></RowDefinition>
+        </Grid.RowDefinitions>
+        <TextBox x:Name="DisplayText" IsReadOnly="True" Text="{Binding Input,Mode=OneWay,UpdateSourceTrigger=PropertyChanged}" IsEnabled="False"></TextBox>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="5"></ColumnDefinition>
+                <ColumnDefinition Width="auto"></ColumnDefinition>
+                <ColumnDefinition Width="5"></ColumnDefinition>
+                <ColumnDefinition></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="1" BorderBrush="Gray" BorderThickness="0,1,0,0">
+                <StackPanel  VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition></RowDefinition>
+                            <RowDefinition Height="5"></RowDefinition>
+                            <RowDefinition></RowDefinition>
+                            <RowDefinition Height="5"></RowDefinition>
+                            <RowDefinition></RowDefinition>
+                            <RowDefinition Height="5"></RowDefinition>
+                            <RowDefinition></RowDefinition>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition></ColumnDefinition>
+                            <ColumnDefinition Width="5"></ColumnDefinition>
+                            <ColumnDefinition></ColumnDefinition>
+                            <ColumnDefinition Width="5"></ColumnDefinition>
+                            <ColumnDefinition></ColumnDefinition>
+                            <ColumnDefinition Width="5"></ColumnDefinition>
+                            <ColumnDefinition></ColumnDefinition>
+                            <ColumnDefinition Width="5"></ColumnDefinition>
+                            <ColumnDefinition></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        <Button Width="30" Height="30" Grid.Row="0" Grid.Column="0" Command="{Binding KeysInputCommand}" CommandParameter="7">7</Button>
+                        <Button Width="30" Height="30" Grid.Row="0" Grid.Column="2" Command="{Binding KeysInputCommand}" CommandParameter="8">8</Button>
+                        <Button Width="30" Height="30" Grid.Row="0" Grid.Column="4" Command="{Binding KeysInputCommand}" CommandParameter="9">9</Button>
+                        <Button Width="30" Height="30" Grid.Row="0" Grid.Column="6" Command="{Binding KeysInputCommand}" CommandParameter="+">+</Button>
+                        <Button Width="30" Height="30" Grid.Row="0" Grid.Column="8" Command="{Binding KeysInputCommand}" CommandParameter="(">(</Button>
+                        <Button Width="30" Height="30" Grid.Row="2" Grid.Column="0" Command="{Binding KeysInputCommand}" CommandParameter="4">4</Button>
+                        <Button Width="30" Height="30" Grid.Row="2" Grid.Column="2" Command="{Binding KeysInputCommand}" CommandParameter="5">5</Button>
+                        <Button Width="30" Height="30" Grid.Row="2" Grid.Column="4" Command="{Binding KeysInputCommand}" CommandParameter="6">6</Button>
+                        <Button Width="30" Height="30" Grid.Row="2" Grid.Column="6" Command="{Binding KeysInputCommand}" CommandParameter="-">-</Button>
+                        <Button Width="30" Height="30" Grid.Row="2" Grid.Column="8" Command="{Binding KeysInputCommand}" CommandParameter=")">)</Button>
+                        <Button Width="30" Height="30" Grid.Row="4" Grid.Column="0" Command="{Binding KeysInputCommand}" CommandParameter="1">1</Button>
+                        <Button Width="30" Height="30" Grid.Row="4" Grid.Column="2" Command="{Binding KeysInputCommand}" CommandParameter="2">2</Button>
+                        <Button Width="30" Height="30" Grid.Row="4" Grid.Column="4" Command="{Binding KeysInputCommand}" CommandParameter="3">3</Button>
+                        <Button Width="30" Height="30" Grid.Row="4" Grid.Column="6" Command="{Binding KeysInputCommand}" CommandParameter="*">*</Button>
+                        <Button Width="30" Height="30" Grid.Row="4" Grid.Column="8" Command="{Binding KeysBackCommand}">←</Button>
+                        <Button Width="30" Height="30" Grid.Row="6" Grid.Column="0" Command="{Binding KeysInputCommand}" CommandParameter="0">0</Button>
+                        <Button Width="30" Height="30" Grid.Row="6" Grid.Column="2" Command="{Binding KeysInputCommand}" CommandParameter=".">.</Button>
+                        <Button Width="30" Height="30" Grid.Row="6" Grid.Column="4" Command="{Binding KeysClearnCommand}">C</Button>
+                        <Button Width="30" Height="30" Grid.Row="6" Grid.Column="6" Command="{Binding KeysInputCommand}" CommandParameter="/">/</Button>
+                        <Button Width="30" Height="30" Grid.Row="6" Grid.Column="8" Command="{Binding KeysEqualCommand}">=</Button>
+                    </Grid>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="3">
+                <TextBox TextWrapping="Wrap" Text="{Binding Msg}" BorderThickness="0" IsReadOnly="True" Focusable="False"></TextBox>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

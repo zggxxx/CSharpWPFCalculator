@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37710.0 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Step3_RebuildCalculator", "Step3_RebuildCalculator\Step3_RebuildCalculator.csproj", "{234ED950-7B61-4F88-8F56-46B18DA9A029}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{234ED950-7B61-4F88-8F56-46B18DA9A029}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{234ED950-7B61-4F88-8F56-46B18DA9A029}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{234ED950-7B61-4F88-8F56-46B18DA9A029}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{234ED950-7B61-4F88-8F56-46B18DA9A029}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {62780949-17D5-411E-848C-8AEF16B8631D}
+	EndGlobalSection
+EndGlobal
